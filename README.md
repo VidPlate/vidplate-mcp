@@ -103,6 +103,10 @@ Settings, Developer, Edit Config, then add to `claude_desktop_config.json`:
 - `create_render` and `upload_file` are marked as actions that change things, so MCP clients ask before running them.
 - Use a key restricted to the templates the assistant should see.
 
+## Try the API in Postman
+
+Want to see the calls the tools make? Every VidPlate API endpoint is in our public Postman workspace: https://www.postman.com/vidplate/vidplate. Fork the collection and environment and set `api_key` to your test key.
+
 ## Develop
 
 ```sh
