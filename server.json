@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.VidPlate/vidplate",
+  "title": "VidPlate",
+  "description": "Render images, print files and videos from your VidPlate templates, then get the download links.",
+  "websiteUrl": "https://vidplate.app/developers/mcp",
+  "repository": {
+    "url": "https://github.com/VidPlate/vidplate-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@vidplate/mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "VIDPLATE_API_KEY",
+          "description": "A VidPlate workspace API key (vpk_live_ or vpk_test_) with templates:read, renders:read and renders:write, plus uploads:write for upload_file.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "VIDPLATE_UPLOAD_ROOT",
+          "description": "Optional folder: upload_file only reads files inside it.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

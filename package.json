@@ -1,0 +1,68 @@
+{
+  "name": "@vidplate/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the VidPlate API: list your templates, read their fields, render videos and images from them, and get the download links, from Claude, Cursor, VS Code or any MCP client.",
+  "mcpName": "io.github.VidPlate/vidplate",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model context protocol",
+    "vidplate",
+    "video api",
+    "video templates",
+    "image templates",
+    "template rendering",
+    "json to video",
+    "claude",
+    "cursor",
+    "ai agents"
+  ],
+  "homepage": "https://vidplate.app/developers/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VidPlate/vidplate-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/VidPlate/vidplate-mcp/issues"
+  },
+  "type": "module",
+  "bin": {
+    "vidplate-mcp": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test test/server.test.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@vidplate/api": "^0.3.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.8.0"
+  }
+}
